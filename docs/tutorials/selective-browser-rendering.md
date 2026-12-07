@@ -103,7 +103,7 @@ Each item has `text`, `author`, `tags`, and `source_url` fields. The spider can 
 
 ## 5. Keep cost, request semantics, and compliance visible
 
-Every valid AdsCrawl HTML API request consumes one credit before the task is enqueued. A timeout after acceptance can leave the outcome uncertain, so the adapter disables transparent retries rather than risk charging for an automatic duplicate. Read the current [credits and limits](https://docs.adscrawl.net/credits-and-limits) before running a larger crawl, and implement any retry policy at the application level only after deciding how to handle uncertain outcomes.
+AdsCrawl rendered extraction costs 5 credits per delivered page. Credits are reserved before execution and settled against delivery; a platform failure with no agreed result releases the reservation. A timeout after acceptance can leave the outcome uncertain, so the adapter disables transparent retries rather than risk charging for an automatic duplicate. Read the current [credits and limits](https://docs.adscrawl.net/credits-and-limits) before running a larger crawl, and implement any retry policy at the application level only after deciding how to handle uncertain outcomes.
 
 The adapter returns an `HtmlResponse` with status `200` and the original Scrapy URL when the API succeeds. It does not reproduce the target site's original HTTP status, response headers, cookies, or final redirect URL. Do not use this middleware when your spider depends on those HTTP semantics.
 
