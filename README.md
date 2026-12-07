@@ -65,7 +65,7 @@ The adapter sends only the target URL and these options to the fixed AdsCrawl AP
 
 ## Cost, retries, and response behavior
 
-Every opted-in request makes one AdsCrawl HTML API call. AdsCrawl documents that one credit is consumed after request validation and before the task is enqueued. The adapter disables transparent retries and caching for the opted-in request and for its internal API request, to reduce accidental duplicate calls. If a request times out after AdsCrawl accepted it, the result may be uncertain; the adapter deliberately does not retry it automatically.
+Every opted-in request makes one AdsCrawl HTML API call. Rendered page extraction costs 5 credits per delivered page. Credits are reserved before execution and settled against delivery; a platform failure with no agreed result releases the reservation. The adapter disables transparent retries and caching for the opted-in request and for its internal API request, to reduce accidental duplicate calls. If a request times out after AdsCrawl accepted it, the result may be uncertain; the adapter deliberately does not retry it automatically.
 
 A successful call becomes an `HtmlResponse` with status `200` and the original Scrapy request URL. AdsCrawl's HTML endpoint returns rendered HTML, but does not provide the target's original HTTP status, response headers, cookies, or final redirect URL in that response. Therefore this adapter does **not** reproduce those HTTP semantics. Non-200 AdsCrawl API replies become `AdsCrawlAPIError` exceptions; their message includes only the status and a validated API error code, not the API body or key.
 
